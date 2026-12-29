@@ -100,8 +100,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
 
   const filename = buildPdfFilename(invNum, invoice.customerNameSnapshot, invoice.issueDate);
 
-  // Persist generated PDF locally for finalized invoices
-  if (invoice.status !== "DRAFT") {
+  // Persist generated PDF locally for finalized invoices when running outside Vercel serverless
+  if (invoice.status !== "DRAFT" && process.env.VERCEL !== "1") {
     const storageDir = path.resolve(process.cwd(), process.env.PDF_STORAGE_DIR || "./storage/pdfs");
     await fs.mkdir(storageDir, { recursive: true });
     const filePath = path.join(storageDir, filename);
