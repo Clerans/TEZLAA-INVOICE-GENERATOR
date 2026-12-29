@@ -48,7 +48,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-[#F7F8FA] px-4">
       <div className="w-full max-w-md bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-8">
         <div className="flex flex-col items-center mb-8">
-          <img src="/brand/tezlaa-logo.svg" alt="TEZLAA" className="h-12 mb-3" />
+          <img src="/brand/tezlaa-logo.png" alt="TEZLAA" className="h-16 w-16 object-contain mb-3" />
           <h1 className="text-xl font-bold text-[#19202B]">TEZLAA Invoice Manager</h1>
           <p className="text-sm text-slate-500 mt-1">Sign in to manage invoices and customers</p>
         </div>

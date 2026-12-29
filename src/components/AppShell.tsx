@@ -54,9 +54,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#F45121] flex items-center justify-center font-extrabold text-white text-sm">
-              T
-            </div>
+            <img src="/brand/tezlaa-logo.png" alt="TEZLAA" className="w-8 h-8 object-contain" />
             <div>
               <div className="font-bold tracking-wider text-sm leading-none">TEZLAA</div>
               <div className="text-[10px] text-slate-400 tracking-wide mt-0.5">

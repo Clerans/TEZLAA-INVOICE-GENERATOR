@@ -16,7 +16,7 @@ export default function SettingsPage() {
     addressLine2: "",
     city: "",
     country: "Sri Lanka",
-    logoUrl: "/brand/tezlaa-logo.svg",
+    logoUrl: "/brand/tezlaa-logo.png",
     signatureUrl: "",
   });
 
@@ -60,7 +60,7 @@ export default function SettingsPage() {
         addressLine2: data.company.addressLine2 || "",
         city: data.company.city || "",
         country: data.company.country || "Sri Lanka",
-        logoUrl: data.company.logoUrl || "/brand/tezlaa-logo.svg",
+        logoUrl: data.company.logoUrl || "/brand/tezlaa-logo.png",
         signatureUrl: data.company.signatureUrl || "",
       });
       const defBank = data.company.bankAccounts?.[0];

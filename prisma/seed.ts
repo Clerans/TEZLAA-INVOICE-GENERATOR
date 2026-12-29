@@ -27,7 +27,7 @@ async function main() {
         addressLine1: "Colombo, Sri Lanka",
         email: "info@tezlaa.lk",
         phone: "+94 77 000 0000",
-        logoUrl: "/brand/tezlaa-logo.svg",
+        logoUrl: "/brand/tezlaa-logo.png",
         bankAccounts: {
           create: {
             bankName: "Bank Name (Update in Settings)",

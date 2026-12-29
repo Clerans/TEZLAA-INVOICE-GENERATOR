@@ -667,9 +667,9 @@ export function InvoiceEditor({ initial }: { initial?: InvoiceEditorInitial }) {
           <div className="flex justify-between items-start pb-4 border-b-2 border-[#F45121]">
             <div>
               <img
-                src={company?.logoUrl || "/brand/tezlaa-logo.svg"}
+                src={company?.logoUrl || "/brand/tezlaa-logo.png"}
                 alt="TEZLAA"
-                className="h-9 mb-2"
+                className="h-12 w-12 object-contain mb-2"
               />
               <div className="font-bold text-sm">
                 {company?.name || "TEZLAA GLOBAL VENTURES (PVT) LTD"}

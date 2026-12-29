@@ -70,8 +70,8 @@ const styles = StyleSheet.create({
     width: "58%",
   },
   logo: {
-    width: 140,
-    height: 38,
+    width: 52,
+    height: 52,
     objectFit: "contain",
     marginBottom: 6,
   },
