@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64">
+  <rect width="56" height="56" x="4" y="4" rx="12" fill="#F45121"/>
+  <path d="M16 20h32v7H35v21h-6V27H16v-7z" fill="#FFFFFF"/>
+  <text x="72" y="34" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#19202B" letter-spacing="1.5">TEZLAA</text>
+  <text x="72" y="50" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#64748B" letter-spacing="1.2">GLOBAL VENTURES (PVT) LTD</text>
+</svg>
