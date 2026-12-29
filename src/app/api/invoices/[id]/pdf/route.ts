@@ -6,6 +6,9 @@ import { prisma } from "@/lib/prisma";
 import { buildPdfFilename } from "@/lib/utils";
 import { InvoicePdfDocument } from "@/lib/pdf/InvoiceDocument";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 async function loadPublicImageAsDataUri(publicPath?: string | null): Promise<string | null> {
   if (!publicPath) return null;
   if (publicPath.startsWith("data:")) return publicPath;
@@ -27,7 +30,8 @@ async function loadPublicImageAsDataUri(publicPath?: string | null): Promise<str
 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+  try {
+    const { id } = await params;
   const invoice = await prisma.invoice.findUnique({
     where: { id },
     include: { items: { orderBy: { sortOrder: "asc" } } },
@@ -121,6 +125,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `attachment; filename="${filename}"`,
+      "Cache-Control": "no-store",
     },
   });
+  } catch (err) {
+    console.error("PDF generation failed:", err);
+    const message = err instanceof Error ? err.message : "Failed to generate PDF";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }

@@ -1,9 +1,13 @@
 import { describe, it, expect } from "vitest";
+import fs from "fs/promises";
+import path from "path";
+import { renderToBuffer } from "@react-pdf/renderer";
 import { calculateInvoiceTotals } from "@/lib/calculations";
 import { formatInvoiceNumber } from "@/lib/invoice-numbering";
 import { buildPdfFilename } from "@/lib/utils";
 import { normalizeSriLankanPhone } from "@/lib/sms/notify";
 import { generateSixDigitOtp, hashOtp } from "@/lib/otp";
+import { InvoicePdfDocument } from "@/lib/pdf/InvoiceDocument";
 
 describe("calculateInvoiceTotals", () => {
   it("calculates Cake Board 150 x 122.00 = 18300.00 and exact grand total 347580.00", () => {
@@ -77,5 +81,58 @@ describe("Notify.lk phone normalization & OTP hashing", () => {
     const otp = generateSixDigitOtp();
     expect(otp).toMatch(/^\d{6}$/);
     expect(hashOtp("94771234567", otp)).toBe(hashOtp("94771234567", otp));
+  });
+});
+
+describe("React-PDF A4 export", () => {
+  it("renders a valid non-empty PDF buffer with TEZLAA PNG logo", async () => {
+    const logoBuf = await fs.readFile(path.join(process.cwd(), "public/brand/tezlaa-logo.png"));
+    const logoDataUri = `data:image/png;base64,${logoBuf.toString("base64")}`;
+
+    const buf = await renderToBuffer(
+      InvoicePdfDocument({
+        data: {
+          invoiceNumber: "TEZ/INV/0001",
+          status: "ISSUED",
+          issueDate: "2026-12-29",
+          dueDate: null,
+          customerName: "BOXY.LK PVT LTD",
+          billingAddress: "Colombo 03",
+          deliveryAddress: "Colombo 03",
+          company: {
+            name: "TEZLAA GLOBAL VENTURES (PVT) LTD",
+            addressLine1: "Colombo",
+            phone: "+94 77 000 0000",
+            email: "info@tezlaa.lk",
+            logoDataUri,
+          },
+          bank: {
+            bankName: "Commercial Bank",
+            accountName: "TEZLAA GLOBAL VENTURES (PVT) LTD",
+            accountNumber: "1234567890",
+          },
+          items: [
+            {
+              description: "Cake Board 11.5 × 11.5",
+              quantity: 150,
+              unitPrice: "122.00",
+              lineTotal: "18300.00",
+            },
+          ],
+          totalQuantity: 150,
+          subtotal: "18300.00",
+          discountAmount: "0.00",
+          taxRate: "0.00",
+          taxAmount: "0.00",
+          deliveryCharge: "0.00",
+          grandTotal: "18300.00",
+          notes: "Thank you",
+          showSignature: true,
+        },
+      })
+    );
+
+    expect(buf.byteLength).toBeGreaterThan(1000);
+    expect(buf.subarray(0, 4).toString("utf8")).toBe("%PDF");
   });
 });

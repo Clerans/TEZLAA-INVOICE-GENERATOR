@@ -121,6 +121,7 @@ export function InvoiceEditor({ initial }: { initial?: InvoiceEditorInitial }) {
   );
 
   const [saving, setSaving] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
 
@@ -272,6 +273,37 @@ export function InvoiceEditor({ initial }: { initial?: InvoiceEditorInitial }) {
     }
   }
 
+  async function handleDownloadPdf() {
+    if (!initial?.id) return;
+    setError(null);
+    setDownloadingPdf(true);
+    try {
+      const res = await fetch(`/api/invoices/${initial.id}/pdf`);
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || `Failed to download PDF (${res.status})`);
+        return;
+      }
+      const blob = await res.blob();
+      const disposition = res.headers.get("Content-Disposition") || "";
+      const match = disposition.match(/filename="([^"]+)"/);
+      const filename = match?.[1] || `${initial.invoiceNumber || initial.draftCode || "invoice"}.pdf`;
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      setError("Network error while downloading PDF.");
+    } finally {
+      setDownloadingPdf(false);
+    }
+  }
+
   const displayInvNum = initial?.invoiceNumber || initial?.draftCode || "DRAFT (Auto on Finalize)";
   const bank = company?.bankAccounts?.[0];
 
@@ -291,13 +323,15 @@ export function InvoiceEditor({ initial }: { initial?: InvoiceEditorInitial }) {
         <div className="flex flex-wrap items-center gap-2">
           {initial?.id && (
             <>
-              <a
-                href={`/api/invoices/${initial.id}/pdf`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] hover:bg-slate-50 text-xs font-semibold text-[#19202B]"
+              <button
+                type="button"
+                disabled={downloadingPdf}
+                onClick={handleDownloadPdf}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] hover:bg-slate-50 text-xs font-semibold text-[#19202B] cursor-pointer disabled:opacity-50"
               >
                 <Download className="w-4 h-4 text-[#F45121]" />
-                Download PDF
-              </a>
+                {downloadingPdf ? "Generating PDF..." : "Download PDF"}
+              </button>
               <button
                 type="button"
                 onClick={() => window.print()}
